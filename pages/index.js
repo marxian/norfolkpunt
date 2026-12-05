@@ -17,6 +17,8 @@ import Image from '../components/Image'
 import PuntCard from '../components/PuntCard'
 import { getNotices, getBoatsForSale } from '../content/fetchers'
 import { getPlaiceholder } from 'plaiceholder'
+import ChakraUIRenderer from 'chakra-ui-markdown-renderer'
+import ReactMarkdown from 'react-markdown'
 
 import header from '../public/images/site/line.jpg'
 import twos from '../public/images/site/twos.jpg'
@@ -84,7 +86,9 @@ const Home = ({ notices, boatsForSale }) => (
                 />
               </Flex>
             )}
-            {notice.html}
+            <ReactMarkdown components={ChakraUIRenderer()} skipHtml>
+              {notice.content}
+            </ReactMarkdown>
           </Container>
         )
       })}
